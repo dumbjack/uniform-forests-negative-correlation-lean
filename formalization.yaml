@@ -1,0 +1,126 @@
+version: v0.4
+project:
+  name: uniform_forests_negative_correlation
+  description: Unified Lean 4 formalization of three negative-correlation theorems for uniform spanning trees and forests (Feder–Mihail 1992, Pemantle/Steele/Bencs–Csikvári / Brändén–Huh 2020 factor-2, and complete-graph K_n asymptotic).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  - math.PR
+  msc2020:
+  - 05C05
+  - 05C30
+  - 60C05
+  - 05B35
+  - 05C50
+sources:
+- title: Negative correlation in uniform random forests
+  type: paper
+  authors:
+  - Dudley Stark
+  location: Annals of Combinatorics 15 (2011), 529–539
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: 'Original asymptotic negative correlation theorem for uniform random forests on K_n. Target theorems in this unified bundle: UniformForests.uniform_forests_negative_association.variants.complete, UniformForests.uniform_forests_negative_association.variants.factor_two, UniformForests.uniform_forests_negative_association.variants.spanning_tree.'
+- title: Negative correlation of edges in uniform random forests on complete graphs
+  type: preprint
+  authors:
+  - Anish Gupta
+  location: https://arxiv.org/abs/2609.26134
+  relationship: background
+  author_endorsement: not-contacted
+  note: Recent exposition and analysis of negative correlation on K_n.
+- title: Lorentzian polynomials
+  authors:
+  - Petter Brändén
+  - June Huh
+  location: https://arxiv.org/abs/1902.03719
+  type: paper
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Ann. of Math. 192 (2020), pp. 821–891; Propositions 4.21 and 4.25 establish the Lorentzian property of the homogenized independent-set generating polynomial of any matroid and deduce the factor-two negative correlation bound for uniform forests.
+- title: Negative association in uniform forests and connected graphs
+  authors:
+  - G. R. Grimmett
+  - S. N. Winkler
+  location: https://arxiv.org/abs/math/0302185
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+  note: Random Structures Algorithms 24 (2004), pp. 444–460; conjectures negative association for uniform forests.
+- title: Towards a theory of negative dependence
+  authors:
+  - Robin Pemantle
+  location: https://arxiv.org/abs/math/0404095
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+  note: J. Math. Phys. 41 (2000), pp. 1371–1390; poses the negative correlation conjecture for uniform forests.
+- title: Balanced matroids
+  authors:
+  - Tomás Feder
+  - Milena Mihail
+  id: doi:10.1145/129712.129716
+  type: paper
+  location: https://dl.acm.org/doi/10.1145/129712.129716
+  relationship: formalizes
+  note: Formalizes the uniform spanning tree negative correlation inequality (Kirchhoff–Rayleigh / Feder–Mihail) matching google-deepmind/formal-conjectures FormalConjectures/Other/UniformForests.lean.
+  license: unknown
+  author_endorsement: not-contacted
+- title: google-deepmind/formal-conjectures (FormalConjectures/Other/UniformForests.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/Other/UniformForests.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statements: UniformForests.uniform_forests_negative_association.variants.complete, UniformForests.uniform_forests_negative_association.variants.factor_two, UniformForests.uniform_forests_negative_association.variants.spanning_tree.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/Other/UniformForests.lean
+  relationship: adapts
+  note: Adapted all 3 target statements from upstream commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+- id: https://github.com/dumbjack/uniform-forests-complete-lean/tree/69e04a3459aee70e52fdba75e7e2f240687392e9
+  relationship: supersedes
+  note: Consolidated into unified repository uniform-forests-negative-correlation-lean.
+- id: https://github.com/dumbjack/uniform-forests-factor-two-lean/tree/7ea435dadd69af53a38a0d361f828d4d673b299e
+  relationship: supersedes
+  note: Consolidated into unified repository uniform-forests-negative-correlation-lean.
+- id: https://github.com/dumbjack/uniform-forests-lean/tree/cef8b750de2b216a62c4ff9ce6e9a550dd9e4284
+  relationship: supersedes
+  note: Consolidated into unified repository uniform-forests-negative-correlation-lean.
+status:
+  scope: Unified Lean 4 formalization of 3 theorems from google-deepmind/formal-conjectures (FormalConjectures/Other/UniformForests.lean); 0 sorry in Solution, while Challenge.lean intentionally retains sorry placeholders for comparator verification.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria, coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon generated and refined the Lean formalization and assisted with verification under human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean compilation, axiom checks, and upstream alignment checks. No independent human review of the mathematical proofs is claimed.
+alignment:
+  namespace: UniformForests
+  statements:
+  - name: uniform_forests_negative_association.variants.complete
+    status: exact
+    note: Exact match verified against FormalConjectures/Other/UniformForests.lean at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+  - name: uniform_forests_negative_association.variants.factor_two
+    status: exact
+    note: Exact match verified against FormalConjectures/Other/UniformForests.lean at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+  - name: uniform_forests_negative_association.variants.spanning_tree
+    status: exact
+    note: Exact match verified against FormalConjectures/Other/UniformForests.lean at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.

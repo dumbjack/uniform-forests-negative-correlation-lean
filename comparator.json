@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "UniformForests.uniform_forests_negative_association.variants.complete",
+    "UniformForests.uniform_forests_negative_association.variants.factor_two",
+    "UniformForests.uniform_forests_negative_association.variants.spanning_tree"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
